@@ -1,0 +1,33 @@
+name: abiotic-factor
+services:
+  abiotic:
+    container_name: abiotic-factor
+    image: billputer/abiotic-factor-docker:latest
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+
+    stop_grace_period: 60s
+    user: 1000:1000
+    mem_limit: 5g
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - MaxServerPlayers=6
+      - Port=7777
+      - QueryPort=27015
+      - ServerPassword=password
+      - SteamServerName=Server
+      - WorldSaveName=Cascade
+      - AutoUpdate=true
+    ports:
+      - 7777:7777/udp
+      - 27015:27015/udp
+    # temp
+    stdin_open: true # docker run -i
+    tty: true        # docker run -t
